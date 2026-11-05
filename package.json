@@ -1,0 +1,9 @@
+{
+  "name": "cafivo-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix cafivo run dev",
+    "build": "npm --prefix cafivo run build",
+    "start": "npm --prefix cafivo run dev"
+  }
+}
