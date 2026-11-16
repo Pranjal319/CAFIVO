@@ -1,0 +1,78 @@
+export const themeModes = ['light', 'dark'] as const
+
+export type ThemeMode = (typeof themeModes)[number]
+
+export const themeTokens = {
+  colors: {
+    background: 'var(--c-bg)',
+    surface: 'var(--c-surface)',
+    surfaceMuted: 'var(--c-surface-muted)',
+    surfaceElevated: 'var(--c-surface-elevated)',
+    text: 'var(--c-text)',
+    textMuted: 'var(--c-text-muted)',
+    textSubtle: 'var(--c-text-subtle)',
+    border: 'var(--c-border)',
+    primary: 'var(--c-primary)',
+    primaryForeground: 'var(--c-primary-foreground)',
+    accent: 'var(--c-accent)',
+    accentForeground: 'var(--c-accent-foreground)',
+    success: 'var(--c-success)',
+    warning: 'var(--c-warning)',
+    danger: 'var(--c-danger)',
+  },
+  typography: {
+    sans: 'var(--ff-sans)',
+    display: 'var(--ff-display)',
+    mono: 'var(--ff-mono)',
+    displaySize: 'var(--text-display)',
+    headingXl: 'var(--text-heading-xl)',
+    headingLg: 'var(--text-heading-lg)',
+    headingMd: 'var(--text-heading-md)',
+    body: 'var(--text-body)',
+    bodySm: 'var(--text-body-sm)',
+    caption: 'var(--text-caption)',
+  },
+  spacing: {
+    0: 'var(--space-0)',
+    px: 'var(--space-px)',
+    1: 'var(--space-1)',
+    2: 'var(--space-2)',
+    3: 'var(--space-3)',
+    4: 'var(--space-4)',
+    5: 'var(--space-5)',
+    6: 'var(--space-6)',
+    8: 'var(--space-8)',
+    10: 'var(--space-10)',
+    12: 'var(--space-12)',
+    16: 'var(--space-16)',
+    20: 'var(--space-20)',
+    24: 'var(--space-24)',
+    32: 'var(--space-32)',
+  },
+  radius: {
+    xs: 'var(--radius-xs)',
+    sm: 'var(--radius-sm)',
+    md: 'var(--radius-md)',
+    lg: 'var(--radius-lg)',
+    xl: 'var(--radius-xl)',
+    '2xl': 'var(--radius-2xl)',
+    pill: 'var(--radius-pill)',
+  },
+  shadow: {
+    soft: 'var(--shadow-soft)',
+    medium: 'var(--shadow-medium)',
+    strong: 'var(--shadow-strong)',
+  },
+  motion: {
+    duration: {
+      instant: 'var(--motion-duration-instant)',
+      fast: 'var(--motion-duration-fast)',
+      normal: 'var(--motion-duration-normal)',
+      slow: 'var(--motion-duration-slow)',
+    },
+    easing: {
+      standard: 'var(--motion-ease-standard)',
+      emphasized: 'var(--motion-ease-emphasized)',
+    },
+  },
+} as const
