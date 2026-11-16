@@ -45,3 +45,40 @@ function ScrollManager() {
     }
     window.scrollTo(0, 0)
   }, [pathname, hash])
+  return null
+}
+
+function App() {
+  return (
+    <ErrorBoundary>
+      <ThemeProvider>
+        <FavoritesProvider>
+          <BrowserRouter>
+            <ScrollManager />
+            <div className="flex min-h-screen flex-col bg-bg text-text">
+              <Header />
+
+              <main className="flex-1 pb-20 lg:pb-0">
+                <Suspense fallback={<RouteFallback />}>
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/explore" element={<ExplorePage />} />
+                    <Route path="/cafe/:id" element={<CafeDetailPage />} />
+                    <Route path="/favorites" element={<FavoritesPage />} />
+                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </Suspense>
+              </main>
+
+              <Footer />
+              <MobileNav />
+            </div>
+          </BrowserRouter>
+        </FavoritesProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
+  )
+}
+
+export default App
