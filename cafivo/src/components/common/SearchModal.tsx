@@ -117,3 +117,130 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
               Esc
             </kbd>
           )}
+        </div>
+
+        <div className="max-h-[60vh] overflow-y-auto p-4 space-y-5">
+          {debouncedQuery && locationMatches.length > 0 ? (
+            <div>
+              <p className="text-xs text-text-subtle mb-2">Places</p>
+              <div className="flex flex-wrap gap-2">
+                {locationMatches.slice(0, 5).map((hub) => (
+                  <button
+                    key={hub.query}
+                    type="button"
+                    onClick={() => goToLocation(hub.query)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-xs font-medium text-text hover:border-text-subtle/40 transition-colors cursor-pointer"
+                  >
+                    <MapPin className="h-3.5 w-3.5 text-text-subtle" />
+                    {hub.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {matchingCafes.length > 0 ? (
+            <div>
+              <p className="text-xs text-text-subtle mb-2">
+                Cached cafes ({matchingCafes.length})
+              </p>
+              <div className="space-y-1">
+                {matchingCafes.map((cafe) => {
+                  const photo = resolveCafePhoto(cafe).src
+                  const meta = [cafe.city, cafe.foodType, cafe.priceRange].filter(Boolean).join(' · ')
+                  return (
+                    <button
+                      key={cafe.id}
+                      type="button"
+                      onClick={() => goToCafe(cafe.id)}
+                      className="flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-surface-muted transition-colors group cursor-pointer"
+                    >
+                      <img
+                        src={photo}
+                        alt=""
+                        className="h-11 w-11 rounded-lg object-cover border border-border shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <h4 className="text-sm font-medium text-text truncate">{cafe.name}</h4>
+                        <p className="text-xs text-text-muted truncate">{meta}</p>
+                      </div>
+                      <ArrowRight className="h-4 w-4 text-text-subtle group-hover:text-text transition-colors shrink-0" />
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+          ) : null}
+
+          {debouncedQuery && matchingCafes.length === 0 && cafeSuggestions.length > 0 ? (
+            <div>
+              <p className="text-xs text-text-subtle mb-2">Suggestions</p>
+              <div className="flex flex-wrap gap-2">
+                {cafeSuggestions.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => goToLocation(item)}
+                    className="rounded-lg border border-border bg-surface-muted px-3 py-1.5 text-xs text-text hover:border-text-subtle/40 cursor-pointer"
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {!debouncedQuery ? (
+            <div className="space-y-4">
+              <div>
+                <p className="text-xs text-text-subtle mb-2">Quick filters</p>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  {quickFilters.map(({ label, href, icon: Icon }) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => goToHref(href)}
+                      className="flex items-center gap-2.5 rounded-xl border border-border bg-surface-muted/60 px-3 py-2.5 text-left text-xs font-medium text-text hover:bg-surface-muted transition-colors cursor-pointer"
+                    >
+                      <Icon className="h-4 w-4 text-text-muted shrink-0" />
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs text-text-subtle mb-2">Popular areas</p>
+                <div className="flex flex-wrap gap-2">
+                  {POPULAR_HUBS.slice(0, 6).map((hub) => (
+                    <button
+                      key={hub.name}
+                      type="button"
+                      onClick={() => goToLocation(hub.query)}
+                      className="rounded-lg border border-border px-2.5 py-1 text-xs text-text-muted hover:text-text hover:bg-surface-muted transition-colors cursor-pointer"
+                    >
+                      {hub.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {query.trim() ? (
+            <div className="pt-3 border-t border-border flex justify-end">
+              <button
+                type="button"
+                onClick={() => goToLocation(query.trim())}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline cursor-pointer"
+              >
+                Search cafes near &ldquo;{query.trim()}&rdquo;
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </div>
+  )
+}
