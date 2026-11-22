@@ -1,0 +1,246 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-bg: #f8f5f0;
+  --c-surface: #fdfbf8;
+  --c-surface-muted: #f0ebe3;
+  --c-surface-elevated: #ffffff;
+  --c-text: #1c1512;
+  --c-text-muted: #61554d;
+  --c-text-subtle: #8a7c71;
+  --c-border: rgba(28, 21, 18, 0.1);
+  --c-primary: #3b271e;
+  --c-primary-foreground: #faf7f3;
+  --c-accent: #b0623c;
+  --c-accent-foreground: #faf7f3;
+  --c-success: #166534;
+  --c-warning: #9a5b13;
+  --c-danger: #a62b22;
+
+  --ff-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+  --ff-display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --ff-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-token-soft: 0 1px 2px rgba(20, 14, 11, 0.04);
+  --shadow-token-medium: 0 4px 16px rgba(20, 14, 11, 0.08);
+  --shadow-token-strong: 0 12px 32px rgba(20, 14, 11, 0.14);
+
+  --motion-duration-fast: 150ms;
+  --motion-duration-normal: 220ms;
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --space-4: 1rem;
+  --space-8: 2rem;
+
+  --text-display: clamp(2.5rem, 5vw, 4.25rem);
+  --text-heading-xl: clamp(1.75rem, 2.8vw, 2.5rem);
+  --text-heading-lg: clamp(1.375rem, 2vw, 1.75rem);
+  --text-heading-md: 1.125rem;
+  --text-body: 0.9375rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+  --leading-display: 1.08;
+  --leading-heading: 1.2;
+  --leading-body: 1.6;
+
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-surface-muted: var(--c-surface-muted);
+  --color-surface-elevated: var(--c-surface-elevated);
+  --color-text: var(--c-text);
+  --color-text-muted: var(--c-text-muted);
+  --color-text-subtle: var(--c-text-subtle);
+  --color-border: var(--c-border);
+  --color-primary: var(--c-primary);
+  --color-primary-foreground: var(--c-primary-foreground);
+  --color-accent: var(--c-accent);
+  --color-accent-foreground: var(--c-accent-foreground);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+
+  --font-sans: var(--ff-sans);
+  --font-display: var(--ff-display);
+  --font-mono: var(--ff-mono);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-soft: var(--shadow-token-soft);
+  --shadow-medium: var(--shadow-token-medium);
+  --shadow-strong: var(--shadow-token-strong);
+
+  --animate-fade-in: fade-in var(--motion-duration-normal)
+    var(--motion-ease-standard) both;
+  --animate-slide-up: slide-up var(--motion-duration-normal)
+    var(--motion-ease-standard) both;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --c-bg: #12100f;
+    --c-surface: #181513;
+    --c-surface-muted: #211d1a;
+    --c-surface-elevated: #241f1c;
+    --c-text: #f3eee8;
+    --c-text-muted: #a99f96;
+    --c-text-subtle: #7e746c;
+    --c-border: rgba(243, 238, 232, 0.09);
+    --c-primary: #f3eee8;
+    --c-primary-foreground: #14110f;
+    --c-accent: #c98259;
+    --c-accent-foreground: #14110f;
+    --c-success: #5cb87e;
+    --c-warning: #d79a4e;
+    --c-danger: #d96b63;
+
+    --shadow-token-soft: none;
+    --shadow-token-medium: 0 8px 24px rgba(0, 0, 0, 0.32);
+    --shadow-token-strong: 0 18px 48px rgba(0, 0, 0, 0.48);
+
+    color-scheme: dark;
+  }
+}
+
+.dark {
+  --c-bg: #12100f;
+  --c-surface: #181513;
+  --c-surface-muted: #211d1a;
+  --c-surface-elevated: #241f1c;
+  --c-text: #f3eee8;
+  --c-text-muted: #a99f96;
+  --c-text-subtle: #7e746c;
+  --c-border: rgba(243, 238, 232, 0.09);
+  --c-primary: #f3eee8;
+  --c-primary-foreground: #14110f;
+  --c-accent: #c98259;
+  --c-accent-foreground: #14110f;
+  --c-success: #5cb87e;
+  --c-warning: #d79a4e;
+  --c-danger: #d96b63;
+
+  --shadow-token-soft: none;
+  --shadow-token-medium: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-token-strong: 0 18px 48px rgba(0, 0, 0, 0.48);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    border-color: var(--c-border);
+  }
+
+  html {
+    background: var(--c-bg);
+    color: var(--c-text);
+    font-family: var(--ff-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--c-bg);
+    color: var(--c-text);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--c-accent) 28%, transparent);
+    color: var(--c-text);
+  }
+}
+
+/* Leaflet map theme integration */
+.leaflet-container {
+  font-family: var(--ff-sans);
+  background: var(--c-surface-muted);
+  color: var(--c-text);
+}
+
+.leaflet-control-zoom {
+  border: 1px solid var(--c-border) !important;
+  border-radius: 0.625rem !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-token-medium) !important;
+}
+
+.leaflet-control-zoom a {
+  background: var(--c-surface) !important;
+  color: var(--c-text) !important;
+  border-bottom-color: var(--c-border) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 30px !important;
+  font-size: 15px !important;
+  transition: background-color 150ms ease;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--c-surface-muted) !important;
+}
+
+.leaflet-control-attribution {
+  background: color-mix(in oklab, var(--c-surface) 88%, transparent) !important;
+  color: var(--c-text-subtle) !important;
+  font-size: 10px !important;
+  backdrop-filter: blur(8px);
+  padding: 2px 8px !important;
+  border-top-left-radius: 0.5rem;
+}
+
+.leaflet-control-attribution a {
+  color: var(--c-text-muted) !important;
+}
+
+.cafivo-pin {
+  background: transparent;
+  border: none;
+}
+
+/* Crisp warm dark-mode styling for free OpenStreetMap tiles (no API key or watermark) */
+.cafivo-tiles-dark {
+  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(94%) sepia(18%) saturate(80%);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
